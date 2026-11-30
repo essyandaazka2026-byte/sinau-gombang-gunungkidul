@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dusun Gombang: Jejak Sejarah, Budaya, dan Karya Warga</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display for formal aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1B365D',
+                            900: '#0F2342',
+                            950: '#091529',
+                        },
+                        pastel: {
+                            blue: '#EBF3FA',
+                            cream: '#FAF8F5',
+                            gold: '#F5E8C7',
+                            mint: '#E6F2EE',
+                            peach: '#FCECE6',
+                            slate: '#F1F5F9'
+                        },
+                        gold: {
+                            500: '#C59B27',
+                            600: '#A67F1A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations for Cultural Illustrations & Smooth UI */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+        @keyframes swayGentle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+        .animate-sway {
+            transform-origin: bottom center;
+            animation: swayGentle 4s ease-in-out infinite;
+        }
+        .animate-glow {
+            animation: pulseGlow 5s ease-in-out infinite;
+        }
+        
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Batik-inspired Geometric Pattern Overlay */
+        .bg-batik-subtle {
+            background-image: radial-gradient(#C59B27 0.75px, transparent 0.75px), radial-gradient(#1B365D 0.75px, #FAF8F5 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+    </style>
+</head>
+<body class="bg-pastel-cream text-slate-800 font-sans antialiased selection:bg-navy-900 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand (Dusun Gombang + Logo UNY) -->
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <!-- Emblem Logo Resmi UNY (Universitas Negeri Yogyakarta) -->
+                    <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0" title="Universitas Negeri Yogyakarta">
+                        <img src="Logo-UNY-Corel-terbaru.png" alt="Logo Resmi Universitas Negeri Yogyakarta" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <path id="unyTextArcNav" d="M 30,115 A 70,70 0 1,1 170,115" />
+                            </defs>
+                            <!-- Outer Lotus Border matching Official UNY Emblem -->
+                            <path d="M100 4 C112 18, 128 14, 142 20 C156 26, 162 42, 176 52 C188 62, 184 78, 192 94 C198 108, 186 122, 186 138 C186 154, 170 162, 160 174 C148 186, 132 182, 118 190 C106 196, 100 188, 100 188 C100 188, 94 196, 82 190 C68 182, 52 186, 40 174 C30 162, 14 154, 14 138 C14 122, 2 108, 8 94 C16 78, 12 62, 24 52 C38 42, 44 26, 58 20 C72 14, 88 18, 100 4 Z" fill="#2A2585" stroke="#FFF200" stroke-width="5" stroke-linejoin="round"/>
+                            <text fill="#FFFFFF" font-size="14" font-weight="bold" font-family="serif" letter-spacing="1.4">
+                                <textPath href="#unyTextArcNav" startOffset="50%" text-anchor="middle">UNIVERSITAS NEGERI YOGYAKARTA</textPath>
+                            </text>
+                            <!-- Yellow Wings -->
+                            <path d="M84 48 C54 64, 42 102, 56 136 C68 158, 92 162, 100 162 C108 162, 132 158, 144 136 C158 102, 146 64, 116 48 C126 68, 128 96, 118 122 C110 138, 90 138, 82 122 C72 96, 74 68, 84 48 Z" fill="#FFF200"/>
+                            <!-- Green Stems -->
+                            <path d="M74 96 C66 116, 74 146, 100 148 C126 146, 134 116, 126 96 C122 114, 116 136, 100 138 C84 136, 78 114, 74 96 Z" fill="#009444"/>
+                            <!-- White Tugu Monument -->
+                            <polygon points="94,62 106,62 111,106 89,106" fill="#FFFFFF"/>
+                            <rect x="85" y="106" width="30" height="7" rx="2" fill="#FFFFFF"/>
+                            <rect x="88" y="113" width="24" height="16" fill="#FFFFFF"/>
+                            <!-- Red Torch Flame -->
+                            <path d="M100 38 C95 47, 94 54, 100 60 C106 54, 105 47, 100 38 Z" fill="#ED1C24"/>
+                            <!-- White Pen Nib & Feathers -->
+                            <path d="M100 116 L108 130 L100 142 L92 130 Z" fill="#2A2585" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M78 124 Q88 126 93 136 Q84 136 78 124 Z" fill="#FFFFFF"/>
+                            <path d="M122 124 Q112 126 107 136 Q116 136 122 124 Z" fill="#FFFFFF"/>
+                            <!-- Calligraphic UNY Monogram & Dots -->
+                            <circle cx="64" cy="168" r="3.5" fill="#FFFFFF"/>
+                            <circle cx="136" cy="168" r="3.5" fill="#FFFFFF"/>
+                            <path d="M78 160 V168 C78 172, 85 172, 85 168 V160 M91 168 V160 C91 158, 98 158, 98 160 V168 M104 160 V168 C104 172, 111 172, 111 168 V160 C111 178, 86 176, 86 183 C86 187, 105 186, 116 180" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-base sm:text-xl tracking-wide block leading-tight">Dusun Gombang</span>
+                        <span class="text-[11px] sm:text-xs text-pastel-gold/90 tracking-wider uppercase font-medium block">Kel. Gombang • UNY</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Beranda</a>
+                    <a href="#sejarah" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Jejak Sejarah</a>
+                    <a href="#budaya" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Budaya & Tradisi</a>
+                    <a href="#potensi" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Karya & UMKM</a>
+                    <a href="#masyarakat" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">Sosial & Layanan</a>
+                    <a href="#profil-lengkap" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition">14 Poin Profil</a>
+                    <a href="#tim-penyusun" class="px-3 py-2 rounded-lg text-sm font-medium text-pastel-gold hover:text-white hover:bg-white/10 transition">Tim UNY</a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Trigger -->
+                <div class="flex items-center space-x-3">
+                    <a href="#layanan" class="hidden sm:inline-flex items-center px-4 py-2.5 rounded-xl bg-pastel-gold text-navy-950 font-semibold text-sm hover:bg-amber-200 transition shadow-sm">
+                        <i data-lucide="file-text" class="w-4 h-4 mr-2"></i>
+                        Layanan Warga
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10">Beranda</a>
+            <a href="#sejarah" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10">Jejak Sejarah</a>
+            <a href="#budaya" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10">Budaya & Tradisi</a>
+            <a href="#potensi" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10">Karya & UMKM</a>
+            <a href="#masyarakat" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10">Sosial & Layanan</a>
+            <a href="#profil-lengkap" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-white/10">14 Poin Profil Dusun</a>
+            <a href="#tim-penyusun" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-pastel-gold hover:bg-white/10">Tim Penyusun (UNY)</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden pt-12 pb-20 lg:py-24">
+        <!-- Decorative Ambient Circles -->
+        <div class="absolute top-10 left-10 w-72 h-72 bg-pastel-blue/10 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl animate-glow pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 border border-white/15 text-pastel-gold text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 mr-2.5 animate-ping"></span>
+                        Inisiatif Digitalisasi Dusun • Teknologi Pendidikan UNY
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+                        Dusun Gombang: <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pastel-gold via-amber-200 to-pastel-blue">
+                            Jejak Sejarah, Budaya, dan Karya Warga
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        Membuka akses informasi seluas-luasnya bagi masyarakat luar untuk mengenal lebih dekat sejarah Dusun Gombang sejak era 1918–1920, kelestarian seni Jathilan (Kuda Lumping), tradisi tahunan Rasulan, hingga potensi UMKM lokal warga.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#sejarah" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-pastel-gold text-navy-950 font-bold text-sm sm:text-base hover:bg-amber-200 transition shadow-lg shadow-amber-950/30 flex items-center justify-center">
+                            Telusuri Sejarah
+                            <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                        <a href="#potensi" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition flex items-center justify-center">
+                            Lihat Potensi & UMKM
+                        </a>
+                    </div>
+
+                    <!-- Quick Key Facts Strip -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/15">
+                        <div class="bg-white/5 rounded-2xl p-3 sm:p-4 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-pastel-gold">96 KK</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Kepala Keluarga Induk</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3 sm:p-4 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-pastel-blue">1 : 9</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Kelurahan 9 Padukuhan</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3 sm:p-4 border border-white/10">
+                            <p class="text-xl sm:text-2xl font-serif font-bold text-emerald-300">± 1920</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Perkiraan Awal Berdiri</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Animated Cultural SVG Illustration -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-b from-white/10 to-white/5 border border-white/15 p-6 sm:p-8 flex items-center justify-center shadow-2xl animate-float">
+                        <!-- Custom Animated Cultural Illustration: Gunungan Jawa & Kuda Kepang Motif -->
+                        <svg viewBox="0 0 400 400" class="w-full h-full drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft Pastel Halo Background -->
+                            <circle cx="200" cy="200" r="165" fill="#EBF3FA" fill-opacity="0.08" />
+                            <circle cx="200" cy="200" r="130" stroke="#F5E8C7" stroke-width="1.5" stroke-dasharray="6 6" fill="none" />
+                            
+                            <!-- Stylized Gunungan (Javanese Heritage Symbol) -->
+                            <g class="animate-sway">
+                                <path d="M200 45 C140 120, 95 210, 105 315 L295 315 C305 210, 260 120, 200 45 Z" fill="#1B365D" stroke="#F5E8C7" stroke-width="3"/>
+                                <path d="M200 68 C155 132, 120 208, 128 298 L272 298 C280 208, 245 132, 200 68 Z" fill="#0F2342" stroke="#C59B27" stroke-width="1.5"/>
+                                
+                                <!-- Tree of Life (Kalpataru) Branches inside Gunungan -->
+                                <path d="M200 298 L200 115" stroke="#F5E8C7" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M200 245 Q165 230 148 205" stroke="#F5E8C7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M200 245 Q235 230 252 205" stroke="#F5E8C7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M200 195 Q172 180 160 155" stroke="#F5E8C7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M200 195 Q228 180 240 155" stroke="#F5E8C7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Leaves & Prosperity Ornaments -->
+                                <circle cx="148" cy="205" r="6" fill="#E6F2EE"/>
+                                <circle cx="252" cy="205" r="6" fill="#E6F2EE"/>
+                                <circle cx="160" cy="155" r="5" fill="#FCECE6"/>
+                                <circle cx="240" cy="155" r="5" fill="#FCECE6"/>
+                                <circle cx="200" cy="105" r="7" fill="#C59B27"/>
+                            </g>
+
+                            <!-- Base Pedestal / Bumi Gombang -->
+                            <rect x="85" y="315" width="230" height="16" rx="8" fill="#F5E8C7"/>
+                            <rect x="115" y="335" width="170" height="10" rx="5" fill="#C59B27"/>
+
+                            <!-- Floating Cultural Badges -->
+                            <g transform="translate(45, 95)">
+                                <rect x="0" y="0" width="98" height="32" rx="16" fill="#EBF3FA"/>
+                                <text x="49" y="20" text-anchor="middle" fill="#0F2342" font-size="11" font-weight="bold" font-family="sans-serif">Seni Jathilan</text>
+                            </g>
+                            <g transform="translate(265, 130)">
+                                <rect x="0" y="0" width="90" height="32" rx="16" fill="#FCECE6"/>
+                                <text x="45" y="20" text-anchor="middle" fill="#0F2342" font-size="11" font-weight="bold" font-family="sans-serif">Rasulan</text>
+                            </g>
+                            <g transform="translate(55, 255)">
+                                <rect x="0" y="0" width="96" height="32" rx="16" fill="#E6F2EE"/>
+                                <text x="48" y="20" text-anchor="middle" fill="#0F2342" font-size="11" font-weight="bold" font-family="sans-serif">Khas Tiwul</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 1: JEJAK SEJARAH & IDENTITAS DUSUN ==================== -->
+    <section id="sejarah" class="py-20 bg-pastel-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-blue text-navy-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Identitas & Asal Usul
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mb-4">
+                    Jejak Sejarah Dusun Gombang
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Menelusuri perjalanan panjang wilayah Dusun Gombang di bawah naungan Kelurahan Gombang beserta keunikan tata kelola wilayahnya.
+                </p>
+            </div>
+
+            <!-- Main History & Uniqueness Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column: Timeline Sejarah -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200/80 reveal">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-12 h-12 rounded-2xl bg-pastel-blue flex items-center justify-center text-navy-900">
+                            <i data-lucide="scroll-text" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-navy-900">Kronologi & Penelusuran Data</h3>
+                            <p class="text-sm text-slate-500">Arsip lisan masyarakat & bukti dokumen bersejarah</p>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Timeline -->
+                    <div class="relative pl-8 border-l-2 border-navy-800/20 space-y-8">
+                        <!-- Timeline Item 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-navy-900 border-4 border-pastel-blue"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-pastel-gold/60 text-navy-900 text-xs font-bold mb-2">
+                                Tahun 1918 – 1920
+                            </span>
+                            <h4 class="font-bold text-lg text-navy-900 mb-1">Awal Permukiman Masyarakat</h4>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Pada rentang tahun 1918 hingga 1920, peta wilayah secara administratif belum tersedia dan wilayah ini belum membentuk satu kesatuan "Gombang" secara keseluruhan. Namun berdasarkan penuturan sesepuh setempat, permukiman warga di wilayah ini sudah ada dan mulai dihuni.
+                            </p>
+                        </div>
+
+                        <!-- Timeline Item 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-navy-900 border-4 border-pastel-blue"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-pastel-blue text-navy-900 text-xs font-bold mb-2">
+                                Perkiraan Tahun 1920
+                            </span>
+                            <h4 class="font-bold text-lg text-navy-900 mb-1">Perkiraan Berdirinya Desa</h4>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Tahun berdirinya desa diperkirakan sekitar tahun 1920 (masih dalam kajian pendalaman sejarah). Terkait asal-usul penamaan <strong>"Gombang"</strong> sendiri saat ini masih terus ditelusuri melalui proses pengumpulan data dan wawancara tokoh masyarakat agar diperoleh catatan sejarah yang akurat.
+                            </p>
+                        </div>
+
+                        <!-- Timeline Item 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[41px] top-1 w-5 h-5 rounded-full bg-gold-500 border-4 border-pastel-gold"></span>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-pastel-mint text-navy-900 text-xs font-bold mb-2">
+                                Tahun 1931 (Bukti Otentik)
+                            </span>
+                            <h4 class="font-bold text-lg text-navy-900 mb-1">Kepemimpinan Lurah Pertama</h4>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Tonggak sejarah pemerintahan tercatat jelas pada tahun 1931 dengan kepemimpinan <strong>Lurah Pertama</strong>, yang keberadaannya dibuktikan melalui arsip dokumen tanda tangan asli pada masa tersebut.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Keunikan & Demografi -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <!-- Highlight Card: Keunikan Dusun -->
+                    <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-pastel-gold/10 pointer-events-none"></div>
+                        <div class="inline-flex items-center px-3 py-1 rounded-full bg-pastel-gold text-navy-950 text-xs font-bold mb-4">
+                            <i data-lucide="award" class="w-3.5 h-3.5 mr-1.5"></i>
+                            Keunikan Wilayah
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold mb-3 text-pastel-gold">
+                            Kelurahan Pertama: 1 Kelurahan Membawahi 9 Padukuhan
+                        </h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Hal istimewa yang membedakan Dusun Gombang dari wilayah lain adalah posisinya sebagai bagian dari <strong>Kelurahan Pertama</strong> dengan struktur wilayah khas, yakni <strong>1 Kelurahan yang terdiri dari 9 Padukuhan</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Data Wilayah & Kependudukan Card -->
+                    <div class="bg-pastel-blue/70 rounded-3xl p-6 sm:p-8 border border-navy-800/10 space-y-5">
+                        <h3 class="font-serif text-xl font-bold text-navy-900 flex items-center">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-2.5 text-navy-800"></i>
+                            Data Administrasi & Demografi
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                                <span class="text-xs text-slate-500 block">Nama Lengkap Wilayah</span>
+                                <span class="font-bold text-navy-900 text-sm sm:text-base">Dusun Gombang, Kel. Gombang</span>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                                <span class="text-xs text-slate-500 block">Jumlah KK Induk</span>
+                                <span class="font-bold text-navy-900 text-lg">96 Kepala Keluarga</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm">
+                            <span class="text-xs text-slate-500 block mb-1">Status Pemetaan Luas Wilayah</span>
+                            <p class="text-sm text-slate-700">
+                                Luas wilayah dusun secara terperinci saat ini masih dalam tahap pendataan dan pemutakhiran batas administratif bersama perangkat kelurahan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 2: BUDAYA, KESENIAN & TRADISI ==================== -->
+    <section id="budaya" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-peach text-navy-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Warisan Leluhur
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mb-4">
+                    Budaya, Kesenian, & Tradisi Tahunan
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Harmoni nilai spiritual dan seni pertunjukan rakyat yang terus dijaga lintas generasi di Dusun Gombang.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Kesenian Jathilan -->
+                <div class="group bg-pastel-cream rounded-3xl overflow-hidden border border-slate-200/80 hover:border-navy-800/30 hover:shadow-xl transition-all duration-300 reveal flex flex-col">
+                    <div class="relative h-60 bg-navy-900 overflow-hidden">
+                        <img src="WhatsApp Image 2026-11-30 at 19.21.33 (1).jpeg" alt="Penari Jathilan Dusun Gombang" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/1B365D/F5E8C7?text=Seni+Jathilan+Gombang'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 text-xs font-bold uppercase tracking-wider text-navy-950 bg-pastel-gold px-3 py-1 rounded-full shadow">
+                            Wisata, Budaya & Kesenian Khas
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="font-serif text-2xl font-bold text-navy-900">
+                                    Jathilan (Kuda Lumping)
+                                </h3>
+                                <!-- Animated Mini Kuda Lumping Icon -->
+                                <svg class="w-8 h-8 text-navy-900 animate-sway shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M44 12C40 12 37 14 35 17L28 24L18 22L12 30V42L20 46V54H26V48H36V54H42V44L48 36V20C48 15.5 46.5 12 44 12Z" fill="#1B365D" stroke="#C59B27" stroke-width="2.5" stroke-linejoin="round"/>
+                                    <circle cx="41" cy="18" r="2" fill="#F5E8C7"/>
+                                </svg>
+                            </div>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Seni tari tradisional <strong>Jathilan</strong> atau Kuda Lumping menjadi ikon kebanggaan kesenian warga Dusun Gombang. Pertunjukan ini memadukan ketangkasan gerak penari putra maupun putri dengan kostum khas Jawa dan iringan gamelan yang enerjik.
+                            </p>
+                        </div>
+                        <button onclick="openPhotoModal('Kesenian Jathilan (Kuda Lumping)', 'Seni Pertunjukan Khas Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.21.33.jpeg', 'Formasi penari Jathilan (Kuda Lumping) Dusun Gombang yang memadukan keluwesan gerak, tata busana tradisional berornamen emas, serta semangat pelestarian budaya lokal.')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-pastel-blue hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center">
+                            <i data-lucide="image" class="w-4 h-4 mr-2"></i>
+                            Lihat Formasi Penari Putra
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Tradisi Rasulan -->
+                <div class="group bg-pastel-cream rounded-3xl overflow-hidden border border-slate-200/80 hover:border-navy-800/30 hover:shadow-xl transition-all duration-300 reveal flex flex-col">
+                    <div class="relative h-60 bg-navy-900 overflow-hidden">
+                        <img src="WhatsApp Image 2026-11-30 at 19.19.38.jpeg" alt="Uborampe Kupat & Janur Tradisi Rasulan Dusun Gombang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x450/0F2342/EBF3FA?text=Tradisi+Rasulan+Gombang'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-3 left-4 text-xs font-bold uppercase tracking-wider text-navy-900 bg-pastel-blue px-3 py-1 rounded-full shadow">
+                            Acara Tahunan & Tradisi
+                        </span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">
+                                Tradisi Rasulan
+                            </h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                <strong>Rasulan</strong> merupakan tradisi bersih dusun dan acara akbar tahunan yang masih sangat lestari. Dilengkapi uborampe anyaman janur/kupat serta kenduri bersama dengan sajian teh hangat sebagai wujud rasa syukur dan kerukunan warga.
+                            </p>
+                        </div>
+                        <button onclick="openPhotoModal('Kenduri & Kebersamaan Rasulan', 'Tradisi Tahunan Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.19.38 (1).jpeg', 'Suasana kenduri dan doa bersama masyarakat Dusun Gombang dalam rangkaian tradisi Rasulan, duduk bersila di atas tikar dengan sajian teh hangat dan berkat kenduri penuh kekeluargaan.')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-pastel-blue hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center">
+                            <i data-lucide="image" class="w-4 h-4 mr-2"></i>
+                            Lihat Suasana Kenduri Warga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Yasinan Malam Jumat -->
+                <div class="group bg-pastel-cream rounded-3xl p-7 border border-slate-200/80 hover:border-navy-800/30 hover:shadow-xl transition-all duration-300 reveal flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-pastel-mint flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="book-open" class="w-8 h-8 text-navy-900"></i>
+                        </div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-pastel-mint px-3 py-1 rounded-full">
+                            Kegiatan Rutin Mingguan
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-navy-900 mt-3 mb-3">
+                            Yasinan Malam Jumat
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Kehidupan religius warga tercermin melalui kegiatan rutin kelompok berupa <strong>Yasinan Malam Jumat</strong>. Tradisi doa bersama dari rumah ke rumah ini mempererat ikatan persaudaraan antar-96 KK induk di lingkungan dusun.
+                        </p>
+                    </div>
+                    <div class="mt-6 p-4 rounded-2xl bg-white border border-slate-200/80 text-xs text-slate-600">
+                        <strong class="text-navy-900 block mb-1">Nilai Gotong Royong Spiritual:</strong>
+                        Menjadi ruang komunikasi warga sekaligus menjaga kerukunan antar-tetangga setiap pekannya.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galeri Dokumentasi Asli Budaya & Tradisi Dusun Gombang -->
+            <div class="mt-16 pt-12 border-t border-slate-200/80 reveal">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Arsip Visual Lapangan</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
+                            Galeri Dokumentasi Budaya & Tradisi Warga
+                        </h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+                        Klik pada masing-masing foto dokumentasi Dusun Gombang untuk memperbesar tampilan dan membaca keterangan lengkap.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Gallery Item 1: Uborampe Kupat & Janur Rasulan -->
+                    <div onclick="openPhotoModal('Uborampe Janur & Kupat Rasulan', 'Tradisi Rasulan • Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.19.38.jpeg', 'Rangkaian anyaman janur dan kupat tradisi Rasulan yang dipersiapkan warga Dusun Gombang sebagai simbol rasa syukur atas hasil bumi dan keselamatan desa.')" class="cursor-pointer group bg-pastel-cream rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition">
+                        <div class="aspect-[4/3] overflow-hidden bg-navy-900">
+                            <img src="WhatsApp Image 2026-11-30 at 19.19.38.jpeg" alt="Uborampe Kupat Rasulan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-navy-800 uppercase">Tradisi Rasulan</span>
+                            <h4 class="font-bold text-navy-900 text-sm mt-0.5">Uborampe Kupat & Janur</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2: Kenduri Warga & Teh Hangat -->
+                    <div onclick="openPhotoModal('Kenduri Warga & Sajian Teh Hangat', 'Tradisi Rasulan • Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.19.38 (1).jpeg', 'Masyarakat Dusun Gombang berkumpul bersama dalam kenduri Rasulan dengan suguhan teh hangat yang melambangkan keramahtamahan dan persaudaraan.')" class="cursor-pointer group bg-pastel-cream rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition">
+                        <div class="aspect-[4/3] overflow-hidden bg-navy-900">
+                            <img src="WhatsApp Image 2026-11-30 at 19.19.38 (1).jpeg" alt="Kenduri Rasulan dan Teh Hangat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-navy-800 uppercase">Kebersamaan Warga</span>
+                            <h4 class="font-bold text-navy-900 text-sm mt-0.5">Kenduri & Teh Hangat Rasulan</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3: Penari Jathilan Putri & Sesepuh -->
+                    <div onclick="openPhotoModal('Grup Penari Jathilan Putri', 'Kesenian Khas • Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.21.33 (1).jpeg', 'Para penari putri kesenian Jathilan (Kuda Lumping) Dusun Gombang bersama pelatih/pamong seni dalam balutan busana adat hitam-emas.')" class="cursor-pointer group bg-pastel-cream rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition">
+                        <div class="aspect-[4/3] overflow-hidden bg-navy-900">
+                            <img src="WhatsApp Image 2026-11-30 at 19.21.33 (1).jpeg" alt="Penari Jathilan Putri Gombang" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-amber-700 uppercase">Kesenian Jathilan</span>
+                            <h4 class="font-bold text-navy-900 text-sm mt-0.5">Formasi Penari Jathilan Putri</h4>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4: Penari Jathilan Putra -->
+                    <div onclick="openPhotoModal('Grup Penari Jathilan Putra', 'Kesenian Khas • Dusun Gombang', 'WhatsApp Image 2026-11-30 at 19.21.33.jpeg', 'Barisan penari putra Jathilan (Kuda Lumping) Dusun Gombang yang siap menampilkan tarian rakyat penuh semangat dan kekompakan.')" class="cursor-pointer group bg-pastel-cream rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition">
+                        <div class="aspect-[4/3] overflow-hidden bg-navy-900">
+                            <img src="WhatsApp Image 2026-11-30 at 19.21.33.jpeg" alt="Penari Jathilan Putra Gombang" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[11px] font-bold text-amber-700 uppercase">Kesenian Jathilan</span>
+                            <h4 class="font-bold text-navy-900 text-sm mt-0.5">Formasi Penari Jathilan Putra</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 3: KARYA WARGA, UMKM & KULINER KHAS ==================== -->
+    <section id="potensi" class="py-20 bg-pastel-blue/40 bg-batik-subtle">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-navy-900 text-pastel-gold font-semibold text-xs uppercase tracking-wider mb-3">
+                        Ekonomi & Karya Warga
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                        Potensi UMKM & Kuliner Khas Dusun
+                    </h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Mengangkat produk olahan lokal warga Dusun Gombang agar semakin dikenal luas dan menjangkau pasar yang lebih besar.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Tabs for Karya Warga -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Product 1: UMKM Unggulan - Kerupuk Tempe -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200/80 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-navy-900 to-navy-800 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-4 bottom-4 opacity-20">
+                                <i data-lucide="award" class="w-24 h-24 text-pastel-gold"></i>
+                            </div>
+                            <span class="self-start px-3 py-1 rounded-full bg-pastel-gold text-navy-950 text-xs font-bold">
+                                UMKM Lokal Unggulan
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-white relative z-10">
+                                Kerupuk Tempe Gombang
+                            </h3>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Produk olahan kedelai pilihan yang diolah secara tradisional oleh pelaku UMKM lokal. Menghasilkan cita rasa gurih, renyah, dan menjadi produk unggulan kebanggaan warga Dusun Gombang.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg bg-pastel-slate text-navy-900 text-xs font-medium">Gurih & Renyah</span>
+                                <span class="px-3 py-1 rounded-lg bg-pastel-slate text-navy-900 text-xs font-medium">Produk Unggulan</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openProductModal('Kerupuk Tempe Gombang', 'UMKM Lokal Unggulan', 'Kerupuk tempe merupakan produk usaha lokal unggulan Dusun Gombang. Dibuat dari kedelai berkualitas dengan bumbu rempah tradisional yang renyah, cocok sebagai camilan maupun pendamping hidangan keluarga.')" class="w-full py-3 rounded-xl bg-pastel-blue hover:bg-navy-900 text-navy-900 hover:text-white font-semibold text-sm transition flex items-center justify-center">
+                            Detail Produk Unggulan
+                            <i data-lucide="chevron-right" class="w-4 h-4 ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Potensi Utama - Kerupuk Tela -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200/80 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="h-48 bg-gradient-to-br from-amber-700 to-amber-900 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute right-4 bottom-4 opacity-20">
+                                <i data-lucide="sprout" class="w-24 h-24 text-white"></i>
+                            </div>
+                            <span class="self-start px-3 py-1 rounded-full bg-white text-amber-900 text-xs font-bold">
+                                Potensi Utama Pengembangan
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-white relative z-10">
+                                Kerupuk Tela (Singkong)
+                            </h3>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Usaha rumahan warga yang memanfaatkan hasil panen ketela lokal menjadi kerupuk renyah. Saat ini produksi masih berskala kecil dan <strong>membutuhkan dukungan perluasan pemasaran</strong> agar mampu berkembang pesat.
+                            </p>
+                            <div class="p-3 rounded-xl bg-pastel-peach/80 border border-amber-200 text-xs text-amber-950 font-medium flex items-start">
+                                <i data-lucide="megaphone" class="w-4 h-4 mr-2 shrink-0 mt-0.5 text-amber-700"></i>
+                                <span>Terbuka untuk mitra pemasaran dan kemitraan distribusi luar dusun.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openProductModal('Kerupuk Tela (Ketela)', 'Potensi Utama Desa', 'Usaha kecil-kecilan warga Dusun Gombang berbahan dasar ketela. Memiliki kualitas rasa yang khas namun saat ini masih terkendala jalur pemasaran. Kehadiran website ini diharapkan dapat menghubungkan produsen lokal dengan pembeli maupun mitra pemasaran dari luar daerah.')" class="w-full py-3 rounded-xl bg-pastel-peach hover:bg-amber-800 text-amber-950 hover:text-white font-semibold text-sm transition flex items-center justify-center">
+                            Info Kemitraan Pemasaran
+                            <i data-lucide="chevron-right" class="w-4 h-4 ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Makanan Khas - Tiwul -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-slate-200/80 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="h-48 bg-emerald-950 p-6 flex flex-col justify-between relative overflow-hidden">
+                            <img src="WhatsApp Image 2026-11-30 at 19.29.01.jpeg" alt="Sajian Tiwul Khas Dusun Gombang" class="absolute inset-0 w-full h-full object-cover opacity-85 hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/35 to-emerald-950/30"></div>
+                            <span class="self-start px-3 py-1 rounded-full bg-pastel-mint text-emerald-950 text-xs font-bold relative z-10 shadow">
+                                Makanan Khas Tradisional
+                            </span>
+                            <h3 class="font-serif text-2xl font-bold text-white relative z-10 drop-shadow">
+                                Tiwul Khas Gombang
+                            </h3>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Hidangan tradisional berbahan dasar gaplek (ketela pohon yang dikeringkan) yang disajikan hangat bersama sayuran hijau dan lauk berbumbu khas. <strong>Tiwul</strong> menjadi identitas kuliner warisan warga Dusun Gombang.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-lg bg-pastel-mint/70 text-emerald-950 text-xs font-medium">Kuliner Warisan</span>
+                                <span class="px-3 py-1 rounded-lg bg-pastel-mint/70 text-emerald-950 text-xs font-medium">Bahan Lokal Alami</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openPhotoModal('Tiwul Khas Dusun Gombang', 'Makanan Khas Tradisional', 'WhatsApp Image 2026-11-30 at 19.29.01.jpeg', 'Tiwul merupakan makanan khas tradisional masyarakat Dusun Gombang. Terbuat dari olahan singkong (gaplek) yang dikukus pulen bersama nasi dan disajikan dengan sayur hijau serta lauk berbumbu rempah sebagai simbol kearifan pangan lokal.')" class="w-full py-3 rounded-xl bg-pastel-mint hover:bg-emerald-900 text-emerald-950 hover:text-white font-semibold text-sm transition flex items-center justify-center">
+                            Lihat Sajian Tiwul Khas
+                            <i data-lucide="chevron-right" class="w-4 h-4 ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: KEHIDUPAN SOSIAL, ORGANISASI & LAYANAN ==================== -->
+    <section id="masyarakat" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Column: Dinamika Pemuda & Organisasi -->
+                <div class="lg:col-span-6 space-y-8 reveal">
+                    <div>
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-blue text-navy-900 font-semibold text-xs uppercase tracking-wider mb-3">
+                            Kehidupan Sosial
+                        </span>
+                        <h2 class="font-serif text-3xl font-bold text-navy-900 mb-4">
+                            Dinamika Warga & Organisasi Dusun
+                        </h2>
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            Masyarakat Dusun Gombang dikenal memiliki etos kerja tinggi serta kekompakan organisasi kemasyarakatan yang aktif menggerakkan kegiatan sosial.
+                        </p>
+                    </div>
+
+                    <!-- Etos Kerja Card -->
+                    <div class="p-6 rounded-3xl bg-pastel-cream border border-slate-200/90 flex items-start space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-pastel-gold flex items-center justify-center shrink-0">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-navy-900 mb-1">Etos Kerja & Kemandirian Pemuda</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Mayoritas generasi muda di Dusun Gombang memiliki semangat kemandirian ekonomi yang kuat, di mana sebagian besar setelah lulus sekolah langsung terjun bekerja dan berkarya untuk mendukung keluarga.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Organisasi Aktif Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="p-6 rounded-3xl bg-pastel-blue/60 border border-navy-800/10">
+                            <div class="w-11 h-11 rounded-xl bg-white text-navy-900 flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-serif font-bold text-xl text-navy-900 mb-2">Karang Taruna</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Wadah penggerak pemuda-pemudi Dusun Gombang dalam kegiatan kepemudaan, olahraga, pelestarian budaya, serta dukungan acara tahunan Rasulan.
+                            </p>
+                        </div>
+
+                        <div class="p-6 rounded-3xl bg-pastel-peach/60 border border-amber-900/10">
+                            <div class="w-11 h-11 rounded-xl bg-white text-navy-900 flex items-center justify-center mb-4 shadow-sm">
+                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-serif font-bold text-xl text-navy-900 mb-2">PKK Dusun</h4>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Pemberdayaan Kesejahteraan Keluarga yang berperan aktif dalam ketahanan pangan keluarga, pengolahan UMKM lokal, serta kegiatan sosial kemasyarakatan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Layanan Administrasi & Pesan Dusun -->
+                <div id="layanan" class="lg:col-span-6 space-y-8 reveal">
+                    <!-- Layanan Administrasi Card -->
+                    <div class="bg-navy-900 text-white rounded-3xl p-7 sm:p-9 shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-pastel-gold">Pelayanan Publik</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Fasilitas & Layanan Administrasi</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-pastel-gold">
+                                <i data-lucide="building-2" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                            Pelayanan administrasi warga terintegrasi langsung melalui <strong>Kantor Kelurahan Gombang</strong> guna memudahkan kebutuhan persuratan resmi masyarakat.
+                        </p>
+
+                        <div class="bg-white/10 rounded-2xl p-5 border border-white/15 space-y-3 mb-6">
+                            <div class="flex items-center space-x-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-pastel-gold shrink-0"></i>
+                                <span class="font-semibold text-white">Layanan Surat Pengantar Kelurahan</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300 pl-8">
+                                Pengurusan surat pengantar kependudukan, administrasi warga, maupun keperluan dokumen resmi lainnya dilayani di tingkat Kelurahan Gombang.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Quick Guide Button -->
+                        <button onclick="openServiceGuide()" class="w-full py-3.5 px-6 rounded-2xl bg-pastel-gold hover:bg-amber-200 text-navy-950 font-bold text-sm transition flex items-center justify-center">
+                            <i data-lucide="info" class="w-4 h-4 mr-2"></i>
+                            Panduan Alur Surat Pengantar
+                        </button>
+                    </div>
+
+                    <!-- Pesan & Manfaat Website untuk Masyarakat Luar -->
+                    <div class="bg-pastel-cream rounded-3xl p-7 border-2 border-dashed border-navy-800/20 space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="globe" class="w-6 h-6 text-navy-900"></i>
+                            <h3 class="font-serif text-xl font-bold text-navy-900">Manfaat & Pesan untuk Masyarakat Luar</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <strong>Manfaat Utama:</strong> Melalui website pengenalan dusun ini, masyarakat luar menjadi jauh lebih mudah mengakses informasi resmi mengenai profil, data, dan perkembangan Dusun Gombang kapan saja.
+                        </p>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <strong>Pesan Dusun:</strong> Kami ingin memperkenalkan secara luas <strong>potensi-potensi yang ada di dusun ini</strong> (seperti Kerupuk Tela, Kerupuk Tempe, kuliner Tiwul, serta kesenian Jathilan) sekaligus membagikan <strong>jejak sejarah desa ini</strong> agar terus dikenal dan diapresiasi.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4.5: DIREKTORI 14 POIN DATA DUSUN GOMBANG ==================== -->
+    <section id="profil-lengkap" class="py-20 bg-pastel-cream border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div class="max-w-2xl">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-pastel-gold text-navy-950 font-bold text-xs uppercase tracking-wider mb-3">
+                        Arsip Terstruktur Dusun
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                        Direktori 14 Informasi Utama Dusun Gombang
+                    </h2>
+                </div>
+                <!-- Search / Filter Input -->
+                <div class="w-full md:w-80 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="profile-search" placeholder="Cari topik (misal: Tiwul, 1931, Jadel)..." class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-300 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800 shadow-sm">
+                </div>
+            </div>
+
+            <div id="profile-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                <!-- Cards rendered dynamically via JS to guarantee all 14 points are searchable & interactive -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 5: TIM PENYUSUN (KELOMPOK 9 UNY) ==================== -->
+    <section id="tim-penyusun" class="py-20 bg-pastel-blue/50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-md border border-slate-200/80 reveal">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-200">
+                    <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+                        <!-- Logo Resmi UNY Formal Badge -->
+                        <div class="w-24 h-24 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-slate-200 shrink-0" title="Universitas Negeri Yogyakarta">
+                            <img src="Logo-UNY-Corel-terbaru.png" alt="Logo Resmi Universitas Negeri Yogyakarta" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <path id="unyTextArcTeam" d="M 30,115 A 70,70 0 1,1 170,115" />
+                                </defs>
+                                <path d="M100 4 C112 18, 128 14, 142 20 C156 26, 162 42, 176 52 C188 62, 184 78, 192 94 C198 108, 186 122, 186 138 C186 154, 170 162, 160 174 C148 186, 132 182, 118 190 C106 196, 100 188, 100 188 C100 188, 94 196, 82 190 C68 182, 52 186, 40 174 C30 162, 14 154, 14 138 C14 122, 2 108, 8 94 C16 78, 12 62, 24 52 C38 42, 44 26, 58 20 C72 14, 88 18, 100 4 Z" fill="#2A2585" stroke="#FFF200" stroke-width="5" stroke-linejoin="round"/>
+                                <text fill="#FFFFFF" font-size="14" font-weight="bold" font-family="serif" letter-spacing="1.4">
+                                    <textPath href="#unyTextArcTeam" startOffset="50%" text-anchor="middle">UNIVERSITAS NEGERI YOGYAKARTA</textPath>
+                                </text>
+                                <path d="M84 48 C54 64, 42 102, 56 136 C68 158, 92 162, 100 162 C108 162, 132 158, 144 136 C158 102, 146 64, 116 48 C126 68, 128 96, 118 122 C110 138, 90 138, 82 122 C72 96, 74 68, 84 48 Z" fill="#FFF200"/>
+                                <path d="M74 96 C66 116, 74 146, 100 148 C126 146, 134 116, 126 96 C122 114, 116 136, 100 138 C84 136, 78 114, 74 96 Z" fill="#009444"/>
+                                <polygon points="94,62 106,62 111,106 89,106" fill="#FFFFFF"/>
+                                <rect x="85" y="106" width="30" height="7" rx="2" fill="#FFFFFF"/>
+                                <rect x="88" y="113" width="24" height="16" fill="#FFFFFF"/>
+                                <path d="M100 38 C95 47, 94 54, 100 60 C106 54, 105 47, 100 38 Z" fill="#ED1C24"/>
+                                <path d="M100 116 L108 130 L100 142 L92 130 Z" fill="#2A2585" stroke="#FFFFFF" stroke-width="2"/>
+                                <path d="M78 124 Q88 126 93 136 Q84 136 78 124 Z" fill="#FFFFFF"/>
+                                <path d="M122 124 Q112 126 107 136 Q116 136 122 124 Z" fill="#FFFFFF"/>
+                                <circle cx="64" cy="168" r="3.5" fill="#FFFFFF"/>
+                                <circle cx="136" cy="168" r="3.5" fill="#FFFFFF"/>
+                                <path d="M78 160 V168 C78 172, 85 172, 85 168 V160 M91 168 V160 C91 158, 98 158, 98 160 V168 M104 160 V168 C104 172, 111 172, 111 168 V160 C111 178, 86 176, 86 183 C86 187, 105 186, 116 180" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-pastel-gold text-navy-950 font-bold text-xs uppercase tracking-wider mb-2">
+                                Proyek Akademik & Pengabdian Informasi
+                            </span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">
+                                Tim Penyusun — Kelompok 9
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base mt-1">
+                                Mata Kuliah <strong>Pendidikan dan Pembangunan Berkelanjutan</strong><br>
+                                Jurusan <strong>Teknologi Pendidikan</strong> — <strong>Universitas Negeri Yogyakarta (UNY)</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-pastel-cream px-5 py-4 rounded-2xl border border-slate-200 text-center lg:text-right shrink-0">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 block">Kontribusi Berkelanjutan</span>
+                        <span class="font-serif font-bold text-navy-900 text-base">Digitalisasi Profil & Potensi Dusun</span>
+                    </div>
+                </div>
+
+                <!-- 4 Members Grid -->
+                <div class="pt-10">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-6 text-center sm:text-left">
+                        Anggota Kelompok 9 Teknologi Pendidikan UNY:
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Member 1 -->
+                        <div class="p-5 rounded-2xl bg-pastel-cream border border-slate-200/90 hover:border-navy-800/30 transition flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-pastel-gold font-serif font-bold flex items-center justify-center shrink-0">
+                                LC
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">Listya Cahyani</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Teknologi Pendidikan • UNY</p>
+                            </div>
+                        </div>
+
+                        <!-- Member 2 -->
+                        <div class="p-5 rounded-2xl bg-pastel-cream border border-slate-200/90 hover:border-navy-800/30 transition flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-pastel-gold font-serif font-bold flex items-center justify-center shrink-0">
+                                HP
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">Hendika Purwatama</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Teknologi Pendidikan • UNY</p>
+                            </div>
+                        </div>
+
+                        <!-- Member 3 -->
+                        <div class="p-5 rounded-2xl bg-pastel-cream border border-slate-200/90 hover:border-navy-800/30 transition flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-pastel-gold font-serif font-bold flex items-center justify-center shrink-0">
+                                WV
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">Wajraceyna Vionauli Habeahan</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Teknologi Pendidikan • UNY</p>
+                            </div>
+                        </div>
+
+                        <!-- Member 4 -->
+                        <div class="p-5 rounded-2xl bg-pastel-cream border border-slate-200/90 hover:border-navy-800/30 transition flex items-center space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-pastel-gold font-serif font-bold flex items-center justify-center shrink-0">
+                                EA
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm sm:text-base leading-snug">Essyanda Azka Keisha</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Teknologi Pendidikan • UNY</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-300 pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shrink-0" title="Universitas Negeri Yogyakarta">
+                            <img src="Logo-UNY-Corel-terbaru.png" alt="Logo Resmi Universitas Negeri Yogyakarta" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <svg style="display:none" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <path id="unyTextArcFooter" d="M 30,115 A 70,70 0 1,1 170,115" />
+                                </defs>
+                                <path d="M100 4 C112 18, 128 14, 142 20 C156 26, 162 42, 176 52 C188 62, 184 78, 192 94 C198 108, 186 122, 186 138 C186 154, 170 162, 160 174 C148 186, 132 182, 118 190 C106 196, 100 188, 100 188 C100 188, 94 196, 82 190 C68 182, 52 186, 40 174 C30 162, 14 154, 14 138 C14 122, 2 108, 8 94 C16 78, 12 62, 24 52 C38 42, 44 26, 58 20 C72 14, 88 18, 100 4 Z" fill="#2A2585" stroke="#FFF200" stroke-width="5" stroke-linejoin="round"/>
+                                <text fill="#FFFFFF" font-size="14" font-weight="bold" font-family="serif" letter-spacing="1.4">
+                                    <textPath href="#unyTextArcFooter" startOffset="50%" text-anchor="middle">UNIVERSITAS NEGERI YOGYAKARTA</textPath>
+                                </text>
+                                <path d="M84 48 C54 64, 42 102, 56 136 C68 158, 92 162, 100 162 C108 162, 132 158, 144 136 C158 102, 146 64, 116 48 C126 68, 128 96, 118 122 C110 138, 90 138, 82 122 C72 96, 74 68, 84 48 Z" fill="#FFF200"/>
+                                <path d="M74 96 C66 116, 74 146, 100 148 C126 146, 134 116, 126 96 C122 114, 116 136, 100 138 C84 136, 78 114, 74 96 Z" fill="#009444"/>
+                                <polygon points="94,62 106,62 111,106 89,106" fill="#FFFFFF"/>
+                                <rect x="85" y="106" width="30" height="7" rx="2" fill="#FFFFFF"/>
+                                <rect x="88" y="113" width="24" height="16" fill="#FFFFFF"/>
+                                <path d="M100 38 C95 47, 94 54, 100 60 C106 54, 105 47, 100 38 Z" fill="#ED1C24"/>
+                                <path d="M100 116 L108 130 L100 142 L92 130 Z" fill="#2A2585" stroke="#FFFFFF" stroke-width="2"/>
+                                <path d="M78 124 Q88 126 93 136 Q84 136 78 124 Z" fill="#FFFFFF"/>
+                                <path d="M122 124 Q112 126 107 136 Q116 136 122 124 Z" fill="#FFFFFF"/>
+                                <circle cx="64" cy="168" r="3.5" fill="#FFFFFF"/>
+                                <circle cx="136" cy="168" r="3.5" fill="#FFFFFF"/>
+                                <path d="M78 160 V168 C78 172, 85 172, 85 168 V160 M91 168 V160 C91 158, 98 158, 98 160 V168 M104 160 V168 C104 172, 111 172, 111 168 V160 C111 178, 86 176, 86 183 C86 187, 105 186, 116 180" stroke="#FFFFFF" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-white text-lg">Dusun Gombang</h4>
+                            <p class="text-xs text-pastel-gold">Kelurahan Gombang • 1 Kelurahan 9 Padukuhan</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Jejak Sejarah, Budaya, dan Karya Warga. Dikembangkan oleh <strong>Kelompok 9</strong> (Mata Kuliah Pendidikan dan Pembangunan Berkelanjutan, Jurusan Teknologi Pendidikan, Universitas Negeri Yogyakarta).
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h5 class="text-white font-bold text-sm uppercase tracking-wider">Navigasi Profil</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-pastel-gold transition">Beranda Utama</a></li>
+                        <li><a href="#sejarah" class="hover:text-pastel-gold transition">Jejak Sejarah (1918–1931)</a></li>
+                        <li><a href="#budaya" class="hover:text-pastel-gold transition">Seni Jathilan & Rasulan</a></li>
+                        <li><a href="#potensi" class="hover:text-pastel-gold transition">UMKM & Kuliner Tiwul</a></li>
+                        <li><a href="#tim-penyusun" class="hover:text-pastel-gold transition">Tim Penyusun UNY</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h5 class="text-white font-bold text-sm uppercase tracking-wider">Ringkasan Identitas</h5>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li class="flex items-start">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-2.5 text-pastel-gold shrink-0 mt-1"></i>
+                            <span>Dusun Gombang, Kelurahan Gombang</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="users" class="w-4 h-4 mr-2.5 text-pastel-gold shrink-0 mt-1"></i>
+                            <span>96 KK Induk • Karang Taruna & PKK</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 mr-2.5 text-pastel-gold shrink-0 mt-1"></i>
+                            <span>Kelompok 9 Teknologi Pendidikan — UNY</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>&copy; 2026 Dusun Gombang — Jejak Sejarah, Budaya, dan Karya Warga.</p>
+                <p class="text-slate-400 text-center sm:text-right">Kelompok 9 • Pendidikan dan Pembangunan Berkelanjutan • Teknologi Pendidikan UNY</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DIALOG (CUSTOM MESSAGE BOX) ==================== -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex justify-between items-start mb-4">
+                <div>
+                    <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-pastel-blue text-navy-900 text-xs font-bold mb-2">
+                        Kategori
+                    </span>
+                    <h3 id="modal-title" class="font-serif text-2xl font-bold text-navy-900">Judul Informasi</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Tutup" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="text-slate-600 text-sm sm:text-base leading-relaxed space-y-3 mb-6">
+                <!-- Dynamic Content -->
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition">
+                    Tutup Informasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Custom Modal Handlers (No alert() used)
+        const modal = document.getElementById('info-modal');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        function openProductModal(title, badge, description) {
+            modalTitle.textContent = title;
+            modalBadge.textContent = badge;
+            modalBody.innerHTML = `<p>${description}</p>
+                <div class="p-4 rounded-2xl bg-pastel-cream border border-slate-200 text-xs text-slate-600 mt-4">
+                    <strong>Informasi Dusun:</strong> Dusun Gombang (96 KK Induk), Kelurahan Gombang. Mendukung pemberdayaan UMKM warga melalui keterbukaan informasi digital.
+                </div>`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openPhotoModal(title, badge, imgSrc, description) {
+            modalTitle.textContent = title;
+            modalBadge.textContent = badge;
+            modalBody.innerHTML = `
+                <div class="rounded-2xl overflow-hidden bg-navy-950 border border-slate-200 mb-3 max-h-80 flex items-center justify-center">
+                    <img src="${imgSrc}" alt="${title}" class="w-full h-full max-h-80 object-contain">
+                </div>
+                <p>${description}</p>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openServiceGuide() {
+            modalTitle.textContent = 'Alur Layanan Surat Pengantar';
+            modalBadge.textContent = 'Administrasi Kelurahan Gombang';
+            modalBody.innerHTML = `
+                <ol class="list-decimal pl-5 space-y-2.5 text-slate-700">
+                    <li><strong>Persiapan Identitas:</strong> Warga menyiapkan dokumen identitas diri (KTP / Kartu Keluarga dari 96 KK Induk Dusun Gombang).</li>
+                    <li><strong>Konfirmasi Lingkungan:</strong> Melakukan koordinasi pengantar tingkat padukuhan sesuai keperluan administrasi.</li>
+                    <li><strong>Pelayanan Kelurahan:</strong> Mengajukan penerbitan <strong>Surat Pengantar</strong> di Kantor Kelurahan Gombang pada jam kerja pelayanan.</li>
+                </ol>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside dialog
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // 14 Poin Data Lengkap Dusun Gombang (Interactive Directory)
+        const dusunPoints = [
+            {
+                no: "01",
+                category: "Identitas & Sejarah",
+                title: "Nama Lengkap & Asal Usul Desa",
+                content: "Dusun Gombang, Kelurahan Gombang. Asal usul penamaan belum ditemukan karena masih dalam proses pengumpulan data. Lurah pertama tercatat tahun 1931 (ada bukti tanda tangannya), dengan perkiraan berdirinya desa sekitar tahun 1920."
+            },
+            {
+                no: "01B",
+                category: "Wilayah & Hunian",
+                title: "Luas Wilayah, 96 KK & Awal Hunian",
+                content: "Luas wilayah dusun saat ini masih dalam pendataan (jumlah KK induk 96). Dusun ini sudah dihuni masyarakat sejak rentang tahun 1918–1920; meski peta belum ada dan belum menggombang secara keseluruhan, menurut warga setempat desa ini sudah ada."
+            },
+            {
+                no: "02",
+                category: "Potensi Ekonomi",
+                title: "Potensi Utama: Kerupuk Tela",
+                content: "Terdapat usaha kecil-kecilan warga berupa kerupuk tela (singkong) yang memiliki potensi besar, namun saat ini belum memiliki jaringan pemasaran yang luas."
+            },
+            {
+                no: "03",
+                category: "UMKM Unggulan",
+                title: "Usaha Lokal Unggulan: Kerupuk Tempe",
+                content: "Produk UMKM lokal unggulan yang menjadi andalan dan kebanggaan warga Dusun Gombang adalah olahan Kerupuk Tempe."
+            },
+            {
+                no: "04",
+                category: "Wisata & Kesenian",
+                title: "Kesenian Khas: Jathilan (Kuda Lumping)",
+                content: "Kekayaan wisata, kebudayaan, dan kesenian khas yang masih hidup dan dilestarikan masyarakat Dusun Gombang adalah pertunjukan Jathilan (Kuda Lumping) dengan penari putra maupun putri."
+            },
+            {
+                no: "05",
+                category: "Keunikan Wilayah",
+                title: "Kelurahan Pertama: 1 Kelurahan 9 Padukuhan",
+                content: "Keunikan utama yang membedakan dari dusun lain adalah posisinya sebagai Kelurahan Pertama dengan struktur wilayah 1 Kelurahan yang membawahi 9 Padukuhan."
+            },
+            {
+                no: "06",
+                category: "Sosial & Pemuda",
+                title: "Kemandirian Kerja Lulusan Sekolah",
+                content: "Karakteristik sosial generasi muda di Dusun Gombang adalah mayoritas setelah lulus sekolah langsung terjun bekerja secara mandiri."
+            },
+            {
+                no: "07",
+                category: "Tradisi Masyarakat",
+                title: "Tradisi yang Dilestarikan: Rasulan",
+                content: "Kegiatan tradisi masyarakat yang terus dijaga dan dilestarikan secara turun-temurun sebagai ungkapan syukur adalah tradisi Rasulan dengan uborampe kupat, janur, dan kenduri teh hangat bersama warga."
+            },
+            {
+                no: "08",
+                category: "Kegiatan Rutin",
+                title: "Kegiatan Kelompok: Yasinan Malam Jumat",
+                content: "Kegiatan keagamaan dan sosial yang rutin dilaksanakan oleh kelompok masyarakat setiap pekan adalah Yasinan pada malam Jumat."
+            },
+            {
+                no: "09",
+                category: "Kelembagaan",
+                title: "Organisasi Aktif: Karang Taruna & PKK",
+                content: "Penggerak kegiatan sosial, kepemudaan, dan pemberdayaan keluarga di dusun dijalankan oleh organisasi Karang Taruna serta PKK."
+            },
+            {
+                no: "10",
+                category: "Agenda Tahunan",
+                title: "Acara Tahunan Akbar: Rasulan",
+                content: "Momentum acara tahunan paling dinantikan yang melibatkan seluruh elemen masyarakat Dusun Gombang adalah perayaan Rasulan."
+            },
+            {
+                no: "11",
+                category: "Kuliner Khas",
+                title: "Makanan Khas Daerah: Tiwul",
+                content: "Sajian kuliner tradisional yang menjadi makanan khas autentik warga Dusun Gombang adalah Tiwul."
+            },
+            {
+                no: "12",
+                category: "Manfaat Digitalisasi",
+                title: "Kemudahan Akses Informasi bagi Luar Dusun",
+                content: "Manfaat terbesar hadirnya website pengenalan dusun ini adalah membuat orang luar jauh lebih mudah mengakses informasi resmi mengenai profil desa."
+            },
+            {
+                no: "13 & 14",
+                category: "Pesan & Layanan Publik",
+                title: "Pesan Dusun & Layanan Surat Pengantar",
+                content: "Pesan untuk masyarakat luar: memperkenalkan potensi yang ada dan sejarah desa ini. Sementara fasilitas layanan administrasi yang tersedia meliputi layanan Kelurahan berupa Surat Pengantar."
+            }
+        ];
+
+        const directoryGrid = document.getElementById('profile-directory-grid');
+        const searchInput = document.getElementById('profile-search');
+
+        function renderDirectory(filterText = '') {
+            const query = filterText.toLowerCase().trim();
+            const filtered = dusunPoints.filter(item =>
+                item.title.toLowerCase().includes(query) ||
+                item.content.toLowerCase().includes(query) ||
+                item.category.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                directoryGrid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200">
+                        <p class="text-slate-600 font-medium">Tidak ditemukan informasi yang cocok dengan kata kunci "<strong>${filterText}</strong>".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            directoryGrid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-navy-800/40 hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-full bg-pastel-blue text-navy-900 text-xs font-bold">${item.category}</span>
+                            <span class="font-serif font-bold text-sm text-gold-600">#${item.no}</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-navy-900 mb-2">${item.title}</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">${item.content}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderDirectory();
+        searchInput.addEventListener('input', (e) => renderDirectory(e.target.value));
+    </script>
+</body>
+</html>
